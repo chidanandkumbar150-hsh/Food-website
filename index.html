@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf5">
+  <meta name="description" content="Order delicious food from FoodieHub. Freshly made favorites delivered to your door.">
+  <title>FoodieHub — Good food, good mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topline"><span><i class="fa-solid fa-bolt"></i> Free delivery on orders over ₹499</span><span>Freshly made, always.</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="FoodieHub home"><span class="brand-mark"><i class="fa-solid fa-utensils"></i></span>foodie<span>hub</span><b>.</b></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a><a href="#menu">Our menu</a><a href="#offers">Offers</a><a href="#tracking">Track order</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-search" href="#menu" aria-label="Search menu"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <button class="cart-trigger" id="cart-open" aria-label="Open shopping cart"><i class="fa-solid fa-bag-shopping"></i><span>Cart</span><b class="cart-count" id="cart-count">0</b></button>
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> GOOD FOOD. GOOD MOOD.</div>
+        <h1>Delicious food<br>delivered <em>to your</em><br><span>door.</span></h1>
+        <p>Made with love, delivered with care. Your next favorite meal is just a few clicks away.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#menu">Order now <i class="fa-solid fa-arrow-right"></i></a><a class="watch-link" href="#offers"><span class="play-icon"><i class="fa-solid fa-play"></i></span> Explore today's offers</a></div>
+        <div class="hero-proof"><div class="avatar-stack"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt=""><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt=""><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=80&q=80" alt=""></div><div><strong>4.9/5 <span class="stars">★★★★★</span></strong><small>Loved by 2,000+ foodies</small></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1100&q=88" alt="Freshly baked pizza topped with basil"></div>
+        <div class="image-sticker"><i class="fa-solid fa-heart"></i><span>Made fresh<br><b>just for you</b></span></div>
+        <div class="hero-rating"><span class="rating-icon"><i class="fa-solid fa-star"></i></span><div><b>4.9</b><small>Top rated</small></div></div>
+        <div class="hero-image-dot dot-one"></div><div class="hero-image-dot dot-two"></div>
+      </div>
+      <div class="hero-footnote"><span>01</span><span class="footnote-line"></span><span>FRESHLY PREPARED DAILY</span></div>
+    </section>
+
+    <section class="categories-section section-wrap">
+      <div class="section-heading compact-heading"><div><div class="eyebrow">WHAT ARE YOU CRAVING?</div><h2>Explore by <em>category</em></h2></div><a class="text-link" href="#menu">View full menu <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="category-list" id="category-list" aria-label="Filter menu by category"></div>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading menu-heading"><div><div class="eyebrow">OUR MOST LOVED</div><h2>Popular <em>right now</em></h2><p>Big flavors, fresh ingredients, and a little bit of magic.</p></div>
+        <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="food-search" type="search" placeholder="Search dishes..." aria-label="Search food"><kbd>⌘ K</kbd></label>
+      </div>
+      <div class="filter-row"><div class="filter-pills" id="filter-pills"></div><span class="results-count" id="results-count"></span></div>
+      <div class="food-grid" id="food-grid"></div>
+      <div class="menu-empty hidden" id="menu-empty"><span><i class="fa-solid fa-face-sad-tear"></i></span><h3>No dishes found</h3><p>Try another search or category.</p><button class="button button-outline" id="clear-filters">Clear filters</button></div>
+      <div class="menu-bottom"><span>Made fresh. Served happy. <i class="fa-solid fa-heart"></i></span><a class="text-link" href="#menu">You're seeing our favorites <i class="fa-solid fa-arrow-down"></i></a></div>
+    </section>
+
+    <section class="offer-section" id="offers">
+      <div class="section-wrap offer-layout">
+        <div class="offer-copy"><div class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> A LITTLE SOMETHING EXTRA</div><h2>Good food.<br><em>Better deals.</em></h2><p>Make tonight delicious with a little something off your order.</p><button class="button button-light" data-coupon="YUM20">Get 20% off <i class="fa-solid fa-arrow-right"></i></button><span class="offer-code">USE CODE <b>YUM20</b> AT CHECKOUT</span></div>
+        <div class="offer-art"><div class="offer-orbit orbit-a"></div><div class="offer-orbit orbit-b"></div><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85" alt="Fresh pizza special offer"><div class="offer-badge"><span>UP TO</span><b>20%</b><span>OFF TODAY</span></div><div class="offer-card"><span>WEEKEND COMBO</span><b>Pizza + sides</b><small>More to love, less to spend</small></div></div>
+      </div>
+    </section>
+
+    <section class="perks-section section-wrap">
+      <div class="section-heading compact-heading"><div><div class="eyebrow">THE FOODIEHUB DIFFERENCE</div><h2>Good things, <em>every time</em></h2></div></div>
+      <div class="perks-grid"><article class="perk"><span class="perk-icon"><i class="fa-solid fa-leaf"></i></span><h3>Fresh, always</h3><p>Hand-picked ingredients, made fresh when you order.</p></article><article class="perk"><span class="perk-icon"><i class="fa-solid fa-motorcycle"></i></span><h3>At your door, fast</h3><p>Carefully delivered hot, fresh, and right on time.</p></article><article class="perk"><span class="perk-icon"><i class="fa-solid fa-heart"></i></span><h3>Made with love</h3><p>Recipes worth sharing, made by people who care.</p></article></div>
+    </section>
+
+    <section class="tracking-section section-wrap" id="tracking">
+      <div class="tracking-card"><div class="tracking-copy"><div class="eyebrow">YOUR ORDER, AT A GLANCE</div><h2>From our kitchen<br>to your <em>doorstep.</em></h2><p>Place an order and follow every delicious step along the way.</p><div class="tracking-order" id="tracking-order"><span class="tracking-id"><i class="fa-solid fa-receipt"></i> ORDER STATUS</span><strong id="tracking-message">Your next great meal starts here.</strong><small id="tracking-details">No active order yet — find something delicious below.</small></div><a href="#menu" class="button button-primary">Find your favorite <i class="fa-solid fa-arrow-right"></i></a></div><div class="track-steps" id="track-steps"><div class="track-step" data-step="0"><span class="step-circle"><i class="fa-solid fa-clipboard-check"></i></span><b>Order received</b><small>We got your order</small></div><div class="track-connector"></div><div class="track-step" data-step="1"><span class="step-circle"><i class="fa-solid fa-fire-burner"></i></span><b>Preparing food</b><small>Fresh from the kitchen</small></div><div class="track-connector"></div><div class="track-step" data-step="2"><span class="step-circle"><i class="fa-solid fa-motorcycle"></i></span><b>On its way</b><small>Your delivery is en route</small></div><div class="track-connector"></div><div class="track-step" data-step="3"><span class="step-circle"><i class="fa-solid fa-house"></i></span><b>Delivered</b><small>Enjoy every bite!</small></div></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"><div class="section-wrap footer-main"><div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark"><i class="fa-solid fa-utensils"></i></span>foodie<span>hub</span><b>.</b></a><p>Good food, good mood. Bringing a little joy to your table, one delicious meal at a time.</p><div class="social-links"><a href="https://instagram.com" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://facebook.com" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://x.com" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></div></div><div class="footer-column"><h3>Explore</h3><a href="#menu">Our menu</a><a href="#offers">Today's offers</a><a href="#tracking">Track order</a></div><div class="footer-column"><h3>Get in touch</h3><span><i class="fa-solid fa-location-dot"></i> 24, Indiranagar, Bengaluru</span><a href="tel:+918001234567"><i class="fa-solid fa-phone"></i> +91 800 123 4567</a><a href="mailto:hello@foodiehub.in"><i class="fa-solid fa-envelope"></i> hello@foodiehub.in</a></div><div class="footer-column newsletter"><h3>Stay in the know</h3><p>Good things (and good deals) in your inbox.</p><form id="newsletter-form"><label class="newsletter-input"><input type="email" placeholder="Your email address" aria-label="Email address" required><button aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button></label></form><small id="newsletter-message"></small></div></div><div class="section-wrap footer-bottom"><span>© 2025 FoodieHub. Made with <i class="fa-solid fa-heart"></i> and a little extra sauce.</span><span>Privacy policy &nbsp; · &nbsp; Terms of service</span></div></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">YOUR ORDER</span><h2>Your cart <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="cart-close" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="cart-content" id="cart-content"></div>
+    <div class="cart-footer" id="cart-footer"><div class="cart-promo"><label for="coupon-input">Got a promo code?</label><div><input id="coupon-input" placeholder="Enter code"><button id="apply-coupon">Apply</button></div><small id="coupon-message"></small></div><div class="cart-subtotal"><span>Subtotal</span><b id="cart-subtotal">₹0</b></div><div class="cart-discount hidden" id="cart-discount-row"><span>Discount</span><b id="cart-discount">−₹0</b></div><div class="cart-total"><span>Total</span><b id="cart-total">₹0</b></div><button class="button button-primary checkout-trigger" id="checkout-open">Continue to checkout <i class="fa-solid fa-arrow-right"></i></button><small class="cart-note"><i class="fa-solid fa-lock"></i> Secure checkout · Free delivery over ₹499</small></div>
+  </aside>
+
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+    <div class="modal-card checkout-card"><div class="modal-header"><div><span class="eyebrow">ALMOST THERE</span><h2 id="checkout-title">Delivery details</h2></div><button class="icon-button" data-close-modal aria-label="Close checkout"><i class="fa-solid fa-xmark"></i></button></div><form id="checkout-form"><div class="checkout-summary" id="checkout-summary"></div><div class="form-grid"><label>Full name<input name="name" autocomplete="name" placeholder="e.g. Aanya Sharma" required></label><label>Mobile number<input name="phone" type="tel" inputmode="numeric" pattern="[0-9+\-\s]{10,15}" autocomplete="tel" placeholder="+91 98765 43210" required></label><label class="full-field">Delivery address<textarea name="address" autocomplete="street-address" rows="3" placeholder="Flat, street, area, landmark..." required></textarea></label></div><div class="checkout-total"><span>Amount to pay</span><b id="checkout-total">₹0</b></div><button class="button button-primary place-order" type="submit">Place order <i class="fa-solid fa-arrow-right"></i></button><small class="checkout-hint"><i class="fa-solid fa-circle-info"></i> Demo checkout — no payment will be collected.</small></form></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
